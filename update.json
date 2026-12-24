@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "0.1.4",
-  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/v0.1.4/Abad-Senyap-Nusantara-debug.apk",
-  "notes": "Model anime Dandi kembali, animasi lengkap, efek skill petir, dan perbaikan pemeriksaan pembaruan."
+  "versionCode": 6,
+  "versionName": "0.1.5",
+  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/v0.1.5/Abad-Senyap-Nusantara-debug.apk",
+  "notes": "Perbaikan crash masuk Bab 1 dengan pemuatan model bertahap dan animasi klip sungguhan berjalan berlari dan menyerang."
 }
