@@ -1,0 +1,134 @@
+name: Uji Android Emulator
+
+# Mengunduh APK dari manifest update.json (atau URL manual), memasangnya di
+# emulator Android x86_64 dengan KVM, meluncurkan game, lalu mengambil
+# screenshot + logcat. Run gagal bila APK tidak terpasang, proses game mati,
+# atau logcat menunjukkan crash.
+#
+# Catatan ABI: APK Abad Senyap Nusantara hanya berisi library arm64-v8a.
+# Image google_apis x86_64 API 34 menyertakan translasi ARM (native bridge),
+# jadi APK ARM64 dapat dipasang di emulator x86_64. Hasil emulator tetap
+# bukan bukti performa/crash di HP fisik.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "URL APK (kosongkan untuk memakai apkUrl dari update.json)"
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "update.json"
+      - ".github/workflows/android-emulator-test.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-android-emulator
+  cancel-in-progress: false
+
+jobs:
+  uji-android:
+    name: Pasang dan luncurkan APK di emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PACKAGE: com.dandisetiawan.abadsenyapnusantara
+    steps:
+      - name: Ambil repo (untuk membaca update.json)
+        uses: actions/checkout@v4
+
+      - name: Aktifkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Unduh APK dari manifest
+        env:
+          APK_URL_INPUT: ${{ inputs.apk_url }}
+        run: |
+          set -euo pipefail
+          if [ -n "${APK_URL_INPUT:-}" ]; then
+            APK_URL="$APK_URL_INPUT"
+          else
+            APK_URL="$(python3 -c 'import json; print(json.load(open("update.json"))["apkUrl"])')"
+          fi
+          echo "Mengunduh: $APK_URL"
+          curl -fL --retry 3 -o game.apk "$APK_URL"
+          ls -lh game.apk
+          sha256sum game.apk
+          # APK harus berupa ZIP yang valid dan tidak kosong
+          python3 -c 'import zipfile,sys; z=zipfile.ZipFile("game.apk"); bad=z.testzip(); print("entri:",len(z.namelist())); sys.exit(1 if bad else 0)'
+
+      - name: Siapkan skrip uji di emulator
+        run: |
+          cat > uji-emulator.sh <<'EOS'
+          #!/usr/bin/env bash
+          set -uo pipefail
+          PACKAGE="com.dandisetiawan.abadsenyapnusantara"
+          mkdir -p hasil-uji
+
+          echo "== Perangkat =="
+          adb devices
+          adb shell getprop ro.product.cpu.abi
+          adb shell getprop ro.dalvik.vm.native.bridge || true
+
+          echo "== Pasang APK =="
+          if ! adb install -r -g game.apk 2>&1 | tee hasil-uji/install.log; then
+            echo "::error::APK gagal dipasang di emulator"
+            exit 1
+          fi
+          adb shell dumpsys package "$PACKAGE" | grep -E "versionCode|versionName|primaryCpuAbi" | head -5 || true
+
+          echo "== Luncurkan game =="
+          adb logcat -c || true
+          adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
+          sleep 60
+
+          adb exec-out screencap -p > hasil-uji/screenshot-60s.png || true
+          adb shell dumpsys activity top > hasil-uji/activity-top.txt || true
+          adb logcat -d > hasil-uji/logcat.txt || true
+
+          PID="$(adb shell pidof "$PACKAGE" | tr -d '\r' || true)"
+          echo "PID game: ${PID:-tidak ada}"
+          if [ -z "$PID" ]; then
+            echo "::error::Proses game tidak berjalan setelah 60 detik (kemungkinan crash saat start)"
+            grep -iE "FATAL EXCEPTION|AndroidRuntime|has died|native crash|SIGSEGV|SIGABRT" hasil-uji/logcat.txt | head -50 || true
+            exit 1
+          fi
+
+          if grep -qE "FATAL EXCEPTION|Process $PACKAGE.*has died" hasil-uji/logcat.txt; then
+            echo "::error::Logcat menunjukkan crash pada $PACKAGE"
+            grep -iE "FATAL EXCEPTION|AndroidRuntime|has died" hasil-uji/logcat.txt | head -50 || true
+            exit 1
+          fi
+
+          echo "Game berjalan di emulator (PID $PID) tanpa crash terdeteksi."
+          EOS
+          chmod +x uji-emulator.sh
+
+      - name: Jalankan emulator dan uji APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash uji-emulator.sh
+
+      - name: Unggah screenshot dan logcat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-uji-android
+          path: hasil-uji/
+          if-no-files-found: ignore
+          retention-days: 14
