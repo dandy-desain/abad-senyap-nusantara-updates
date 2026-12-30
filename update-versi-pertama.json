@@ -1,10 +1,10 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "latestVersionCode": 3,
-  "latestVersionName": "1.0.2",
-  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.0.2/Abad-Senyap-Nusantara-Versi-Pertama-1.0.2.apk",
-  "apkSize": 117882180,
-  "sha256": "b1835aebb309451b268b8eb30df681401a416d5e041bd7722c67bb96199c50ef",
-  "notes": "Perbaikan loading Bab 1 yang berhenti. Pemeriksaan pembaruan tidak lagi mengganggu loading, NPC dimuat bertahap, kamera 360 derajat, tombol tembus pandang, minimap bisa diperbesar dan digeser, celana diperbaiki."
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "latestVersionCode": 4,
+  "latestVersionName": "1.0.3",
+  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.0.3/Abad-Senyap-Nusantara-Versi-Pertama-1.0.3.apk",
+  "apkSize": 117882620,
+  "sha256": "0d6188d7d308995da0d12d3327dcb29535d384061401a9b4862944e7f93be6ee",
+  "notes": "Perbaikan wajah karakter utama dan jari tangan. Bidang hitam pada wajah dihilangkan dan lima jari kembali terlihat terpisah."
 }
