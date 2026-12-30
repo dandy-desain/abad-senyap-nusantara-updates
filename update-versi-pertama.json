@@ -1,10 +1,10 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "latestVersionCode": 2,
-  "latestVersionName": "1.0.1",
-  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.0.1/Abad-Senyap-Nusantara-Versi-Pertama-1.0.1.apk",
-  "apkSize": 117879596,
-  "sha256": "e8667eaed814f273b3540cb508928809b77a6235d7351b0c68c713ef6193548f",
-  "notes": "Kamera 360 derajat, tombol tembus pandang, minimap bisa diperbesar dan digeser, celana diperbaiki."
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "latestVersionCode": 3,
+  "latestVersionName": "1.0.2",
+  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.0.2/Abad-Senyap-Nusantara-Versi-Pertama-1.0.2.apk",
+  "apkSize": 117882180,
+  "sha256": "b1835aebb309451b268b8eb30df681401a416d5e041bd7722c67bb96199c50ef",
+  "notes": "Perbaikan loading Bab 1 yang berhenti. Pemeriksaan pembaruan tidak lagi mengganggu loading, NPC dimuat bertahap, kamera 360 derajat, tombol tembus pandang, minimap bisa diperbesar dan digeser, celana diperbaiki."
 }
