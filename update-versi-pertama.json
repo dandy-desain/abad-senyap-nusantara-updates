@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.1.0",
-  "latestVersionCode": 5,
-  "latestVersionName": "1.1.0",
-  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.1.0/Abad-Senyap-Nusantara-Versi-Pertama-1.1.0.apk",
-  "apkSize": 113312234,
-  "sha256": "049a7cd41eb014e623ddeb5a39ff8a7b080af4f09ca3fa7fdaf7696522b247b4",
-  "notes": "Versi Pertama 1.1.0: menu lengkap, peta Lampung asli zoom ke karakter, aktivitas 50 NPC, zona waktu WIB, sungai berenang, masuk rumah, tombol BICARA/AMBIL, patch otomatis kecil. Misi diberikan paling akhir nanti."
+  "versionCode": 6,
+  "versionName": "1.1.1",
+  "latestVersionCode": 6,
+  "latestVersionName": "1.1.1",
+  "apkUrl": "https://github.com/dandy-desain/abad-senyap-nusantara-updates/releases/download/versi-pertama-v1.1.1/Abad-Senyap-Nusantara-Versi-Pertama-1.1.1.apk",
+  "apkSize": 113611809,
+  "sha256": "9ddccf122c3cc6eeb128606a86ace212c905c9eae40f12639da974e452631750",
+  "notes": "Versi Pertama 1.1.1: menu lengkap, peta Lampung asli zoom ke karakter, aktivitas 50 NPC, zona waktu WIB, sungai berenang, masuk rumah, tombol BICARA/AMBIL, patch otomatis kecil. Misi diberikan paling akhir nanti."
 }
