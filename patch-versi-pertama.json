@@ -1,0 +1,9 @@
+{
+  "patchVersion": 1,
+  "patchName": "Patch 1 - fondasi 1.1.0",
+  "patchUrl": "https://raw.githubusercontent.com/dandy-desain/abad-senyap-nusantara-updates/main/patch-1.json",
+  "patchSize": 263,
+  "sha256": "279c7e102adb85ea083dbb9438546783ffe5432092d31467ad96a5d01155b4b1",
+  "notes": "Patch fondasi: pengumuman patch otomatis aktif.",
+  "minVersionCode": 5
+}
